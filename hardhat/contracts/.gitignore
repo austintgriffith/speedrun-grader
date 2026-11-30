@@ -1,2 +1,2 @@
-*.sol
-!YourTokenAutograder.sol
+# Student contracts downloaded from the block explorer while grading
+download-*.sol
