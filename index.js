@@ -8,6 +8,7 @@ const util = require("util");
 const exec = util.promisify(require("child_process").exec);
 const { downloadAndTestContract } = require("./utils/contract");
 const { MESSAGES } = require("./utils/messages");
+const { getInstallBlockedReason } = require("./utils/install-guard");
 require("dotenv").config();
 
 const challenges = require("./challenges");
@@ -95,6 +96,12 @@ app.post("/", async function (req, res) {
 app.post("/install", authenticateApiKey, async function (req, res) {
   console.log("⚙️ POST /install", req.body);
   const { challengeId } = req.body;
+
+  const blockedReason = getInstallBlockedReason();
+  if (blockedReason) {
+    console.warn(`⛔ Install blocked for ${challengeId}: ${blockedReason}`);
+    return res.status(409).json({ success: false, error: blockedReason });
+  }
 
   if (!challengeId) {
     return res.status(400).json({

@@ -10,18 +10,17 @@ yarn install
 
 Copy `.env.example` to `.env` and put in your [Etherscan API Key](https://etherscan.io/apis).
 
-To download all the test files and contracts for the challenges specified on `challenges.ts`, run:
+## Test files
 
-```
-node install.js
-```
+The test files and helper contracts for the challenges listed in `challenges.js` are committed to this repo, in `hardhat/test` and `hardhat/contracts`. A fresh clone is ready to grade, there is nothing to download.
 
-You can rerun the install anytime to update all the test files and contracts. If you just want to download a specific challenge, you can run:
+They are the last Hardhat 2 versions from the [se-2-challenges](https://github.com/scaffold-eth/se-2-challenges) challenge branches. Those branches have since moved to Hardhat 3, and this grader still runs Hardhat 2, so their current tests can't run here.
 
-```
-node install.js --challenge challenge-tokenization
-# you can run node install.js --help to see all the available challenges and options
-```
+To change a test, edit it in this repo.
+
+### `install.js` is disabled
+
+`node install.js` and the `/install` endpoint download the tests from the challenge branches. That would replace the working tests with Hardhat 3 ones and break grading, so both refuse to run while the grader is on Hardhat 2 (the script exits with an error, the endpoint returns `409`). They start working again once the grader runs Hardhat 3.
 
 For local dev, you can run:
 
@@ -45,7 +44,7 @@ Content-Type: application/json
 }
 ```
 
-- There's also an authenticated install endpoint. E.g:
+- There's also an authenticated install endpoint ([disabled for now](#installjs-is-disabled)). E.g:
 
 ```
 POST http://localhost:54727/install

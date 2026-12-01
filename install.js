@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const readline = require("readline");
 const challenges = require("./challenges.js");
+const { getInstallBlockedReason } = require("./utils/install-guard");
 
 // Create readline interface for user input
 const rl = readline.createInterface({
@@ -252,4 +253,11 @@ async function downloadAllTestFiles(options = {}) {
 
 // Run the script
 const options = parseArgs();
+
+const blockedReason = getInstallBlockedReason();
+if (blockedReason) {
+  console.error(`⛔ ${blockedReason}`);
+  process.exit(1);
+}
+
 downloadAllTestFiles(options).catch(console.error);
